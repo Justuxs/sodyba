@@ -1,0 +1,39 @@
+header,footer{position:relative;inset:auto;width:90%;margin:auto;color:var(--ink);height:94px;display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid #16362d33}
+header .brand{position:absolute;left:50%;transform:translateX(-50%);width:auto;font:600 36px display;letter-spacing:-.04em}
+.back,footer a{display:flex;align-items:center;gap:12px}
+.back svg{transform:rotate(180deg)}
+.cover h1{font:500 10.4vw/1 display;letter-spacing:-.05em;color:var(--ink);text-shadow:none;text-align:center;padding:0;margin:5vw auto 3vw}
+.cover em{font:italic 400 .88em var(--serif);color:#516c4e}
+.filters{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;padding:16px 0;background:#f6f3e8f5;position:sticky;top:0;z-index:4;backdrop-filter:blur(10px)}
+.filters button{padding:10px 19px;font-size:15px;border-radius:32px}
+.filters button:hover{background:#dde7ce}
+.filters [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+article{width:min(90%,1500px);margin:0 auto;display:flex;align-items:center;justify-content:space-around;gap:5%;padding:clamp(55px,6vw,120px) 2%;border-bottom:1px solid #17343033;scroll-margin-top:85px}
+article:nth-child(even of :not([hidden])){flex-direction:row-reverse}
+.copy{width:41%}
+.eyebrow{flex-wrap:wrap;font-size:11px;color:#496449}
+time{font-weight:400;letter-spacing:.03em;text-transform:none;padding-left:12px;border-left:1px solid #9fa998}
+h2{font:550 clamp(48px,5.3vw,94px)/.97 display;letter-spacing:-.04em;margin:24px 0}
+.copy p{font-size:clamp(16px,1.3vw,21px)}
+.link{font-size:14px}
+.prints{width:51%;display:flex;align-items:center;justify-content:center}
+.prints button{position:relative;padding:8px;background:#fffefa;box-shadow:0 12px 35px #0e291b22;width:49%;cursor:zoom-in;transition:transform .45s}
+.prints button:first-child{transform:rotate(-5deg)}
+.prints button+button{margin:8% 0 0 -7%;transform:rotate(5deg)}
+.prints:has(:nth-child(3)) button{width:38%}
+.prints button:nth-child(3){transform:translateY(-13%) rotate(9deg)}
+.prints button:is(:hover,:focus-visible){transform:translateY(-12px) rotate(0);z-index:2}
+.prints img{max-height:62svh;object-fit:contain}
+footer{width:100%;padding:0 6vw}
+#media output{position:absolute;bottom:2vh;left:50%;transform:translateX(-50%);padding:8px 18px;border-radius:22px;background:#112b2ae0;white-space:nowrap;font-size:13px}
+@media(max-width:760px){
+header{height:74px}.back{font-size:13px;gap:5px}header .brand{font-size:25px}.reserve{padding:0 11px;font-size:12px;height:36px}.reserve svg{display:none}
+.cover h1{font-size:13.3vw;margin:42px auto 16px}
+.filters{gap:0;padding:10px 4px}.filters button{font-size:12px;padding:8px 9px}
+article,article:nth-child(even of :not([hidden])){flex-direction:column-reverse;gap:42px;padding:44px 2%}
+.copy,.prints{width:100%}.prints{max-width:430px}.prints button{padding:5px}
+h2{font-size:46px;margin:17px 0}.copy p{line-height:1.55}.link{margin-top:5px}
+}
+@media(max-width:360px){header .brand{display:none}}
+article[hidden],#media button[hidden]{display:none}
