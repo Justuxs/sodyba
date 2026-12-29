@@ -12,7 +12,7 @@
 <main>
 <section class="journey" id="pradzia">
 <header><?php brand() ?>
-<nav id="menu"><?php foreach($nav as $id=>$item): ?><a href="#<?=$id?>"><?=$item?></a><?php endforeach ?></nav>
+<nav id="menu"><?php foreach($nav as $id=>$item): ?><a href="#<?=$id?>"><?=$item?></a><?php if($id==='galerija'): ?><a href="./istorijos/">Istorijos</a><?php endif; endforeach ?></nav>
 <a href="#rezervuoti" class="pill reserve">Rezervuoti <?php icon('up') ?></a>
 <button aria-label="Meniu" aria-expanded="false" aria-controls="menu" id="toggle"><?php icon('menu') ?></button>
 </header>
@@ -49,10 +49,6 @@
 </div>
 <div id="parkas"></div>
 </section>
-<div class="ribbons" aria-hidden="true">
-<?php foreach(['ŠVENTĖS <i>prie vandens</i>', 'NAUSODĖ <i>po atviru dangumi</i>'] as $phrase): ?>
-<div><span><?=str_repeat($phrase.' &nbsp; ✳ &nbsp; ',5)?></span></div>
-<?php endforeach ?></div>
 <section id="erdves" class="dark">
 <div class="panels">
 <?php $n=0; foreach(['day-14.6'=>['Ant liepto','Pasitikite svečius prie vandens.'],12=>['Prie stalo','Vakarienė su vaizdu į pakrantę.'],23=>['Sutemus','Pasekite šviesomis palei tvenkinį.']] as $id=>[$title,$copy]): ?>
@@ -62,6 +58,7 @@
 </div></section>
 <section id="galerija" class="wrap"><div class="eyebrow">Galerija</div><h2>Parko <em>akimirkos</em></h2>
 <div class="grid"><?php foreach($photos as $id=>$desc): ?><button><img loading="lazy" src="./assets/images/<?=$id?>.webp" alt="<?=$desc?>"></button><?php endforeach ?></div></section>
+<a class="link stories-link" href="./istorijos/">Skaityti švenčių istorijas <?php icon('up') ?></a>
 <section class="booking dark wrap" id="rezervuoti"><div class="eyebrow">Rezervacija</div>
 <h2>Kada <em>susitinkame?</em></h2>
 <p>Privačioms šventėms be nakvynės. Tai demonstracinė forma. Dėl laisvų datų <a href="#kontaktai">susisiekite su mumis</a>.</p>

@@ -123,7 +123,6 @@ const journey = $('.journey'), stage = $('.stage'), landscape = $('.landscape');
 const story = $('.story'), dock = $('.dock'), intro = $('.intro');
 const letters = [...document.querySelectorAll('h1 span')];
 const panels = [...document.querySelectorAll('.panels article')];
-const strips = [...document.querySelectorAll('.ribbons span')];
 const tiles = photos.map(img=>img.parentElement);
 const clamp = x=>Math.max(0,Math.min(1,x));
 const ease = x=>x*x*(3-2*x);
@@ -142,7 +141,6 @@ function paintScroll(){
   const t=clamp(-journey.getBoundingClientRect().top/(journey.offsetHeight-h));
   const progress=ease(clamp(t*1.55));
   const y=$('#erdves').getBoundingClientRect().top;
-  const ribbon=$('.ribbons').getBoundingClientRect().top/h;
   const grid=$('.grid').getBoundingClientRect().top/h;
   const fade=clamp(1-t*2.7);
   journey.style.setProperty('--progress',progress);
@@ -154,7 +152,6 @@ function paintScroll(){
   story.style.opacity=clamp((t-.45)*4);
   story.style.translate='0 '+(1-progress)*90+'px';
   words.forEach((word,i)=>word.style.opacity=.28+.72*clamp((t-.6)*4-i/words.length));
-  strips.forEach((strip,i)=>strip.style.translate=(-35+(i?1:-1)*36*clamp(1-ribbon))+'vw 0');
   panels.forEach((panel,i)=>{
     const phase=-y/h-i;
     const enter=i?ease(clamp((phase+.76)/.52)):1;
@@ -174,7 +171,7 @@ function refresh(){
 addEventListener('scroll',refresh,{passive:true});
 addEventListener('resize',refresh);
 compact.addEventListener('change',()=>{
-  [intro,dock,story,...words,...tiles,...strips,...panels,...document.querySelectorAll('.panels img,.panels article>div')].forEach(el=>el.removeAttribute('style'));
+  [intro,dock,story,...words,...tiles,...panels,...document.querySelectorAll('.panels img,.panels article>div')].forEach(el=>el.removeAttribute('style'));
   letters.forEach(el=>el.style.removeProperty('--shift'));
   landscape.style.removeProperty('--mx');
   landscape.style.removeProperty('--my');

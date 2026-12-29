@@ -137,11 +137,6 @@ h1 span{display:inline-block;transform:translateY(var(--shift,0));animation:rise
 .story h2{font-size:6.4vw}
 .story p{font-size:clamp(17px,1.68vw,32px);line-height:1.45;letter-spacing:-.025em}
 .story .link svg{transform:rotate(90deg)}
-.ribbons{overflow:clip;position:relative;padding:6vw 0 10vw;z-index:2;margin-bottom:-4vw;pointer-events:none}
-.ribbons div{background:var(--ink);color:var(--paper);transform:rotate(-4deg);position:relative;z-index:1;margin:0 -4vw}
-.ribbons div+div{margin-top:-1.6vw;background:var(--accent);color:var(--ink);transform:rotate(3deg);z-index:0}
-.ribbons span{white-space:nowrap;display:block;font:800 5.3vw/1.35 dm-sans;letter-spacing:-.06em}
-.ribbons i{font:400 italic 5.2vw/1 var(--serif)}
 #erdves{height:300svh}
 .panels{position:sticky;top:0;height:100svh;overflow:hidden}
 #galerija h2,.booking h2{font-size:clamp(50px,8.5vw,160px)}
@@ -180,7 +175,6 @@ h1 span{display:inline-block;transform:translateY(var(--shift,0));animation:rise
  .story h2{font-size:13vw;margin:10px 0}
  .story p{font-size:clamp(14px,2vh,18px);margin:8px 0}
  .story .link{margin:0}
- .ribbons span,.ribbons i{font-size:8vw}
  .panels h2{font-size:18vw}
  .grid{gap:12px}
 }
@@ -240,3 +234,5 @@ h1 span{display:inline-block;transform:translateY(var(--shift,0));animation:rise
  .panels h2{font-size:clamp(38px,13vw,68px);margin:7px 0}
  .panels p{font-size:15px;margin:0}
 }
+.stories-link{margin:0 auto 75px;font-size:19px}
+@media(min-width:901px) and (max-width:1120px){nav{gap:16px;font-size:14px}header .brand{width:auto}}

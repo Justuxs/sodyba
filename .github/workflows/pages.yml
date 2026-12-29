@@ -24,7 +24,9 @@ jobs:
           find public views -name '*.php' -exec php -l {} \;
           node --check public/assets/js/site.js
           node --check public/assets/js/water.js
-          mkdir _site
+          node --check public/assets/js/stories.js
+          mkdir -p _site/istorijos
+          php -d display_errors=stderr public/istorijos/index.php > _site/istorijos/index.html
           cp -R public/assets _site/
           php -d display_errors=stderr public/index.php > _site/index.html
           grep -q '</html>' _site/index.html
