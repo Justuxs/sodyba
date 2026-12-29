@@ -157,7 +157,7 @@ function paintScroll(){
   strips.forEach((strip,i)=>strip.style.translate=(-35+(i?1:-1)*36*clamp(1-ribbon))+'vw 0');
   panels.forEach((panel,i)=>{
     const phase=-y/h-i;
-    const enter=i?ease(clamp(phase+1)):1;
+    const enter=i?ease(clamp((phase+.76)/.52)):1;
     panel.style.clipPath='inset(0 '+(100-100*enter)+'% 0 0)';
 
     panel.querySelector('div').style.translate=(enter-1)*25+'vw 0';
@@ -199,3 +199,15 @@ const today = new Intl.DateTimeFormat('sv-SE', {
   timeZone:'Europe/Vilnius',year:'numeric',month:'2-digit',day:'2-digit'
 }).format(new Date());
 if(today>dateInput.min) dateInput.min=today;
+
+// Let the embedded map fit its bounds again after a layout change.
+const parkMap=$('.map');
+let mapWidth=parkMap.clientWidth, mapResize;
+new ResizeObserver(()=>{
+  clearTimeout(mapResize);
+  mapResize=setTimeout(()=>{
+    if(Math.abs(parkMap.clientWidth-mapWidth)<30)return;
+    mapWidth=parkMap.clientWidth;
+    parkMap.src=parkMap.src;
+  },300);
+}).observe(parkMap);
