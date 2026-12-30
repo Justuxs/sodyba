@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nausodė – poilsio parkas šventėms Panevėžio rajone</title>
-<meta name="description" content="Privati erdvė šventėms prie vandens Nausodėje. Atraskite parką, apžiūrėkite salę ir susisiekite dėl renginio datos.">
-<link rel="stylesheet" href="./assets/css/site.css">
-<script defer src="./assets/js/site.js"></script>
+<meta name="description" content="Privati erdvė šventėms prie vandens Nausodėje. Atraskite parką, apžiūrėkite salę ir rezervuokite renginio datą telefonu.">
+<link rel="stylesheet" href="./assets/css/site.css?v=phone1">
+<script defer src="./assets/js/site.js?v=phone1"></script>
 <script defer src="./assets/js/water.js"></script>
 </head>
 <body>
@@ -59,39 +59,21 @@
 <section id="galerija" class="wrap"><div class="eyebrow">Galerija</div><h2>Parko <em>akimirkos</em></h2>
 <div class="grid"><?php foreach($photos as $id=>$desc): ?><button><img loading="lazy" src="./assets/images/<?=$id?>.webp" alt="<?=$desc?>"></button><?php endforeach ?></div></section>
 <a class="link stories-link" href="./istorijos/">Skaityti švenčių istorijas <?php icon('up') ?></a>
-<section class="booking dark wrap" id="rezervuoti"><div class="eyebrow">Rezervacija</div>
+<section class="booking dark wrap" id="rezervuoti"><div class="eyebrow">Rezervacija tik telefonu</div>
 <h2>Kada <em>susitinkame?</em></h2>
-<p>Privačioms šventėms be nakvynės. Tai demonstracinė forma. Dėl laisvų datų <a href="#kontaktai">susisiekite su mumis</a>.</p>
-<form id="uzklausa" class="bar">
-<label class="choice date"><?php icon('date') ?><span>Renginio data<b>YYYY-MM-DD</b></span><?php icon('down') ?>
-<input type="date" name="date" required aria-label="Renginio data" min="<?=date('Y-m-d')?>"></label>
-<?php foreach($fields as $key=>[$symbol,$title,$hint,$options]): ?>
-<div class="dropdown">
-<button type="button" class="choice" aria-expanded="false" aria-controls="<?=$key?>">
-<?php icon($symbol) ?><span><?=$title?><b><?=$hint?></b></span><?php icon('down') ?></button>
-<div class="options" id="<?=$key?>" role="group" aria-label="<?=$title?>" hidden>
-<?php foreach($options as $option): ?><button type="button" aria-pressed="false"><?=$option?></button><?php endforeach ?>
-</div></div>
-<?php endforeach ?>
-<button class="pill">Teikti užklausą <?php icon('arrow') ?></button>
-</form>
+<p>Paskambinkite – patikrinsime, ar jūsų pasirinkta data laisva, ir aptarsime šventės detales.</p>
+<a class="pill" href="<?=$phoneHref?>"><?php icon('phone') ?> Skambinti <?=$phone?></a>
 </section>
 <section class="wrap split" id="duk"><div><div class="eyebrow">DUK</div><h2>Prieš <em>šventę</em></h2></div>
 <div><?php foreach($faq as $q=>$a): ?><details><summary><?=$q?></summary><p><?=$a?></p></details><?php endforeach ?></div></section>
 </main>
 <footer class="dark" id="kontaktai"><div class="wrap">
 <div class="eyebrow">Kontaktai</div><h2>Susisiekime</h2>
-<div class="contacts"><a href="tel:+37061119194">+370 611 19194</a><a href="mailto:nausodesparkas@gmail.com">nausodesparkas@gmail.com</a>
+<div class="contacts"><a href="<?=$phoneHref?>"><?=$phone?></a><a href="mailto:nausodesparkas@gmail.com">nausodesparkas@gmail.com</a>
 <a href="https://www.google.com/maps/dir/?api=1&amp;destination=<?=$coordinates?>" target="_blank" rel="noopener">Trakų g. 21, Nausodė <?php icon('up') ?></a></div>
 <iframe class="map" title="Poilsio parkas Nausodė, Trakų g. 21" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=24.24744,55.72168,24.27944,55.73168&amp;layer=mapnik&amp;marker=<?=$coordinates?>"></iframe>
 <?php brand() ?></div></footer>
 <dialog id="media" aria-label="Medijos peržiūra"><button class="close circle" aria-label="Uždaryti"><?php icon('close') ?></button>
 <video controls muted playsinline preload="none" src="./assets/video/lieptas.mp4"></video>
 <img alt=""><button class="circle prev" aria-label="Ankstesnė"><?php icon('arrow') ?></button><button class="circle next" aria-label="Kita"><?php icon('arrow') ?></button></dialog>
-<dialog id="request" aria-label="Renginio užklausa"><button class="close" aria-label="Uždaryti"><?php icon('close') ?></button>
-<div class="eyebrow">Demonstracinė forma</div><h3>Renginio užklausa</h3><p id="summary"></p>
-<form method="dialog"><label>Vardas ir pavardė<input required autocomplete="off" maxlength="80"></label><label>Telefonas<input type="tel" required pattern="[+0-9 ]{8,20}"></label><label>El. paštas<input required type="email"></label><label>Komentaras<textarea rows="2"></textarea></label>
-<p>Duomenys nesiunčiami ir nesaugomi. Išbandykite su išgalvotais kontaktais.</p><button class="pill">Išbandyti užklausą <?php icon('arrow') ?></button></form>
-<div hidden id="success"><p>Forma užpildyta. Tai demonstracija, todėl užklausa neišsiųsta ir data nerezervuota.</p><a class="link" href="tel:+37061119194">Dėl rezervacijos skambinkite +370 611 19194</a></div>
-</dialog>
 </body></html>

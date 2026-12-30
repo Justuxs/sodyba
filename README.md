@@ -1,6 +1,6 @@
 # Sodyba
 
-Lietuviška vienos sodybos nuomos svetainė su vieša užklausos forma ir privačia administravimo aplinka adresu /admin. Numatyta galimybė vėliau prijungti daugiau nuomojamų objektų.
+Poilsio parko „Nausodė“ svetainė. Rezervacijos priimamos tik telefonu. Rezervacijos skiltis ir kontaktai naudoja tą patį numerį iš `public/index.php`.
 
 ## Interaktyvus vaizdas
 
@@ -8,7 +8,7 @@ Slinkties perėjimus valdo `public/assets/js/site.js`. Vandens paviršių ir šv
 
 ## GitHub Pages
 
-[Statinė demonstracija](https://justuxs.github.io/sodyba/) publikuojama per GitHub Pages iš gh-pages šakos. Atskirą main šakos Actions procesą blokuoja GitHub paskyros atsiskaitymo problema. Kol kas demonstracijai atnaujinti reikia sugeneruoti HTML ir atnaujinti gh-pages šaką. Publikuojamas PHP sugeneruotas HTML ir public/assets turinys. Serverio logika vykdoma tik vietiniame PHP serveryje. Viešoji forma duomenų nesiunčia. Privatūs originalai į saugyklą neįtraukiami.
+[Statinė demonstracija](https://justuxs.github.io/sodyba/) publikuojama per GitHub Pages iš gh-pages šakos. Atskirą main šakos Actions procesą blokuoja GitHub paskyros atsiskaitymo problema. Kol kas demonstracijai atnaujinti reikia sugeneruoti HTML ir atnaujinti gh-pages šaką. Publikuojamas PHP sugeneruotas HTML ir public/assets turinys. Serverio logika vykdoma tik vietiniame PHP serveryje. Privatūs originalai į saugyklą neįtraukiami.
 
 ## Švenčių istorijos
 
