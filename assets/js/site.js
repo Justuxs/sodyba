@@ -1,6 +1,6 @@
 const $ = selector => document.querySelector(selector);
 const photos = [...document.querySelectorAll('.grid img')];
-const media = $('#media'), video = $('video'), request = $('#request');
+const media = $('#media'), video = $('video');
 let slide = 0, current = 0;
 function showImage(target,index) {
   target.src = photos[index].src;
@@ -55,68 +55,6 @@ document.addEventListener('keydown',e=>{
   if(media.open && ['ArrowRight','ArrowLeft'].includes(e.key)) move(e.key==='ArrowRight'?1:-1);
 });
 document.querySelectorAll('.close').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
-const dateInput=$('.date input');
-function renderDate(){
-  $('.date b').textContent=dateInput.value||'YYYY-MM-DD';
-}
-dateInput.addEventListener('input',renderDate);
-addEventListener('pageshow',renderDate);
-const dropdowns=[...document.querySelectorAll('.dropdown')];
-function closeChoices(){
-  dropdowns.forEach(box=>{
-    box.querySelector('.options').hidden=true;
-    box.querySelector('.choice').setAttribute('aria-expanded','false');
-  });
-}
-dropdowns.forEach(box=>{
-  const trigger=box.querySelector('.choice'), list=box.querySelector('.options');
-  const items=[...list.querySelectorAll('button')];
-  function open(){
-    closeChoices();
-    list.hidden=false;
-    trigger.setAttribute('aria-expanded','true');
-    list.classList.toggle('above',box.getBoundingClientRect().bottom+list.offsetHeight+12>innerHeight && box.getBoundingClientRect().top>list.offsetHeight);
-    (list.querySelector('[aria-pressed=true]')||items[0]).focus({preventScroll:true});
-  }
-  trigger.onclick=()=>list.hidden?open():closeChoices();
-  items.forEach(item=>item.onclick=()=>{
-    items.forEach(other=>other.setAttribute('aria-pressed',String(item===other)));
-    trigger.querySelector('b').textContent=item.textContent;
-    closeChoices();
-    trigger.focus({preventScroll:true});
-  });
-  box.onkeydown=e=>{
-    if(e.key==='Escape'){closeChoices();trigger.focus();return}
-    if(!['ArrowDown','ArrowUp'].includes(e.key))return;
-    e.preventDefault();
-    if(list.hidden)return open();
-    const next=items.indexOf(e.target)+(e.key==='ArrowDown'?1:-1);
-    items[(next+items.length)%items.length].focus();
-  };
-  box.onfocusout=e=>{if(!box.contains(e.relatedTarget))closeChoices()};
-});
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.dropdown'))closeChoices()});
-$('.bar').onsubmit=e=>{
-  e.preventDefault();
-  const values=[dateInput.value];
-  for(const box of dropdowns){
-    const value=box.querySelector('[aria-pressed=true]');
-    if(!value){box.querySelector('.choice').click();return}
-    values.push(value.textContent);
-  }
-  $('#summary').textContent=values.join(' · ');
-  $('#success').hidden=true;
-  $('#request form').hidden=false;
-  request.showModal();
-};
-$('#request form').onsubmit=e=>{
-  e.preventDefault();
-  e.target.hidden=true;
-  $('#success').hidden=false;
-  $('#success a').focus();
-};
-request.onclose=()=>$('#request form').reset();
-
 // Slinktis valdoma naršyklės. Vaizdo būseną apskaičiuojame pagal sekcijų padėtį.
 const compact = matchMedia('(prefers-reduced-motion: reduce), (max-height:550px)');
 const journey = $('.journey'), stage = $('.stage'), landscape = $('.landscape');
@@ -190,12 +128,6 @@ stage.onpointermove=e=>{
   landscape.style.setProperty('--mx',(0.5-e.clientX/innerWidth)*2+'%');
   landscape.style.setProperty('--my',(0.5-e.clientY/innerHeight)*2+'%');
 };
-
-// Static previews can outlive their build date.
-const today = new Intl.DateTimeFormat('sv-SE', {
-  timeZone:'Europe/Vilnius',year:'numeric',month:'2-digit',day:'2-digit'
-}).format(new Date());
-if(today>dateInput.min) dateInput.min=today;
 
 // Let the embedded map fit its bounds again after a layout change.
 const parkMap=$('.map');
