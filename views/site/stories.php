@@ -29,14 +29,14 @@
 </div>
 <div class="prints">
 <?php foreach($images as $key=>$alt): ?>
-<button aria-label="Išdidinti – <?=$alt?>"><img loading="<?=$index?'lazy':'eager'?>" src="../assets/images/<?=$key==16||$key==12?$key:'stories/'.$key?>.webp" alt="<?=$alt?>"></button>
+<button aria-label="Išdidinti – <?=$alt?>"><img loading="<?=$index?'lazy':'eager'?>" src="../<?=storyImage($key)?>" alt="<?=$alt?>"></button>
 <?php endforeach ?>
 </div>
 </article>
 <?php endforeach ?>
 </div>
 </main>
-<footer class="dark"><a href="#top">Į viršų ↑</a><a href="../#kontaktai">Kontaktai <?php icon('up') ?></a></footer>
+<footer class="dark"><a href="#top">Į viršų ↑</a><a href="<?=$facebookUrl?>" target="_blank" rel="noopener noreferrer">Facebook <?php icon('up') ?></a><a href="../#kontaktai">Kontaktai <?php icon('up') ?></a></footer>
 <dialog id="media" aria-label="Šventės nuotraukos">
 <button class="circle close" aria-label="Uždaryti"><?php icon('close') ?></button>
 <img alt=""><button class="circle prev" aria-label="Ankstesnė"><?php icon('arrow') ?></button>

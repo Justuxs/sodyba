@@ -2,9 +2,9 @@
 <html lang="lt">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nausodė – poilsio parkas šventėms Panevėžio rajone</title>
-<meta name="description" content="Privati erdvė šventėms prie vandens Nausodėje. Atraskite parką, apžiūrėkite salę ir rezervuokite renginio datą telefonu.">
-<link rel="stylesheet" href="./assets/css/site.css?v=phone1">
+<title>Nausodė – poilsio parkas šventėms Panevėžyje</title>
+<meta name="description" content="Privati erdvė šventėms prie vandens Panevėžyje. Atraskite parką, apžiūrėkite salę ir rezervuokite renginio datą telefonu.">
+<link rel="stylesheet" href="./assets/css/site.css?v=gallery1">
 <script defer src="./assets/js/site.js?v=phone1"></script>
 <script defer src="./assets/js/water.js"></script>
 </head>
@@ -41,9 +41,9 @@
 </div>
 </div>
 <div class="story">
-<div class="eyebrow"><?php icon('pin') ?> Nausodė, Panevėžio r.</div>
+<div class="eyebrow"><?php icon('pin') ?> Panevėžys</div>
 <h2>Laikas <em>kartu</em></h2>
-<p>Nuo šventinio stalo iki vandens – vos keli žingsniai. Pasitikite svečius ant liepto, vakarieniaukite salėje su vaizdu į parką, o sutemus pasivaikščiokite apšviestu pakrantės taku.</p>
+<p>Nuo šventinio stalo iki vandens – vos keli žingsniai. Vakarieniaukite salėje su vaizdu į parką, o sutemus pasivaikščiokite apšviestu taku. Iš Panevėžio centro patogu atvykti su „Bolt“ arba taksi.</p>
 <a class="link" href="#erdves">Pažinti erdves <?php icon('arrow') ?></a>
 </div>
 </div>
@@ -57,8 +57,25 @@
 <?php endforeach ?>
 </div></section>
 <section id="galerija" class="wrap"><div class="eyebrow">Galerija</div><h2>Parko <em>akimirkos</em></h2>
-<div class="grid"><?php foreach($photos as $id=>$desc): ?><button><img loading="lazy" src="./assets/images/<?=$id?>.webp" alt="<?=$desc?>"></button><?php endforeach ?></div></section>
-<a class="link stories-link" href="./istorijos/">Skaityti švenčių istorijas <?php icon('up') ?></a>
+<div class="grid"><?php foreach($galleryIds as $id): ?><button><img loading="lazy" src="./assets/images/<?=$id?>.webp" alt="<?=$photos[$id]?>"></button><?php endforeach ?></div></section>
+<section class="wrap highlights" id="istorijos" aria-labelledby="stories-title">
+<h2 id="stories-title">Švenčių <em>istorijos</em></h2>
+<div class="highlights-list">
+<?php foreach($featuredStories as [$slug,$type,$title,,,, $images]):
+    $cover = array_key_first($images);
+?>
+<a href="./istorijos/#<?=$slug?>">
+<img loading="lazy" src="./<?=storyImage($cover)?>" alt="<?=$images[$cover]?>">
+<span class="eyebrow"><?=$type?></span>
+<h3><?=$title?> <?php icon('up') ?></h3>
+</a>
+<?php endforeach ?>
+</div>
+<div class="story-actions">
+<a class="pill" href="./istorijos/">Visos švenčių istorijos <?php icon('arrow') ?></a>
+<a class="link" href="<?=$facebookUrl?>" target="_blank" rel="noopener noreferrer">Nausodė „Facebook“ <?php icon('up') ?></a>
+</div>
+</section>
 <section class="booking dark wrap" id="rezervuoti"><div class="eyebrow">Rezervacija tik telefonu</div>
 <h2>Kada <em>susitinkame?</em></h2>
 <p>Paskambinkite – patikrinsime, ar jūsų pasirinkta data laisva, ir aptarsime šventės detales.</p>
@@ -70,10 +87,11 @@
 <footer class="dark" id="kontaktai"><div class="wrap">
 <div class="eyebrow">Kontaktai</div><h2>Susisiekime</h2>
 <div class="contacts"><a href="<?=$phoneHref?>"><?=$phone?></a><a href="mailto:nausodesparkas@gmail.com">nausodesparkas@gmail.com</a>
+<a href="<?=$facebookUrl?>" target="_blank" rel="noopener noreferrer">Facebook <?php icon('up') ?></a>
 <a href="https://www.google.com/maps/dir/?api=1&amp;destination=<?=$coordinates?>" target="_blank" rel="noopener">Trakų g. 21, Nausodė <?php icon('up') ?></a></div>
 <iframe class="map" title="Poilsio parkas Nausodė, Trakų g. 21" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=24.24744,55.72168,24.27944,55.73168&amp;layer=mapnik&amp;marker=<?=$coordinates?>"></iframe>
 <?php brand() ?></div></footer>
-<dialog id="media" aria-label="Medijos peržiūra"><button class="close circle" aria-label="Uždaryti"><?php icon('close') ?></button>
+<dialog id="media" class="gallery-viewer" aria-label="Medijos peržiūra"><button class="close circle" aria-label="Uždaryti"><?php icon('close') ?></button>
 <video controls muted playsinline preload="none" src="./assets/video/lieptas.mp4"></video>
 <img alt=""><button class="circle prev" aria-label="Ankstesnė"><?php icon('arrow') ?></button><button class="circle next" aria-label="Kita"><?php icon('arrow') ?></button></dialog>
 </body></html>

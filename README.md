@@ -12,7 +12,7 @@ Slinkties perėjimus valdo `public/assets/js/site.js`. Vandens paviršių ir šv
 
 ## Švenčių istorijos
 
-Vietinis adresas – http://localhost:8080/istorijos/. Įrašai tvarkomi public/istorijos/index.php. Datos žymi įrašų publikavimą, nepatvirtintos datos praleidžiamos. Kiekviena istorija turi nuorodą į parko įrašą arba albumo nuotrauką. Iš vaizdo įrašų atrinkti statiški kadrai. Statinei peržiūrai šis puslapis generuojamas į istorijos/index.html.
+Vietinis adresas – http://localhost:8080/istorijos/. Abu puslapiai naudoja įrašus ir parko „Facebook“ adresą iš `app/stories.php`. Trys pagrindinio puslapio istorijos ir galerijos nuotraukos parenkamos faile `public/index.php`. Datos žymi įrašų publikavimą, nepatvirtintos datos praleidžiamos. Kiekviena istorija turi nuorodą į parko įrašą arba albumo nuotrauką. Iš vaizdo įrašų atrinkti statiški kadrai. Statinei peržiūrai šis puslapis generuojamas į istorijos/index.html.
 
 ## Paleidimas
 
