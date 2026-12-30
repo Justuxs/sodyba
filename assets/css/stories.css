@@ -37,3 +37,4 @@ h2{font-size:46px;margin:17px 0}.copy p{line-height:1.55}.link{margin-top:5px}
 }
 @media(max-width:360px){header .brand{display:none}}
 article[hidden],#media button[hidden]{display:none}
+@media(max-width:480px){footer{font-size:13px;padding:0 4vw}footer a{gap:4px}footer svg{width:15px}}
